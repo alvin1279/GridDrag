@@ -8,11 +8,11 @@ export interface GridCell {
   height: number;
 }
 
-const sizeCache = new Map<string, GridCell[]>();
+// const sizeCache = new Map<string, GridCell[]>();
 const MAX_CACHE = 5;
 
 function getWindowSize() {
-  return [window.outerHeight, window.outerWidth];
+  return [window.innerHeight, window.innerWidth];
 }
 
 
@@ -25,33 +25,34 @@ export function updateGridCSSVars() {
 
 export function calculateGridPositions(
   cellElements: (HTMLDivElement | null)[],
-  cols: number
+  cols: number,
+  cache: Map<string, GridCell[]>
 ): GridCell[] {
   const [h, w] = getWindowSize();
   const cacheKey = `${w}x${h}`;
 
-  if (sizeCache.has(cacheKey)) return sizeCache.get(cacheKey)!;
+  if (cache.has(cacheKey)) return cache.get(cacheKey)!;
 
-  const computed: GridCell[] = cellElements
-    .filter((el): el is HTMLDivElement => el !== null)
-    .map((el, i) => {
-      const { left, top, width, height } = el.getBoundingClientRect();
-      return {
-        index: i,
-        col: i % cols,
-        row: Math.floor(i / cols),
-        x: left,
-        y: top,
-        width,
-        height,
-      };
-    });
+const computed: GridCell[] = cellElements
+  .filter((el): el is HTMLDivElement => el !== null)
+  .map((el, i) => {
+    return {
+      index: i,
+      col: i % cols,
+      row: Math.floor(i / cols),
+      x: el.offsetLeft,
+      y: el.offsetTop,
+      width: el.offsetWidth,
+      height: el.offsetHeight,
+    };
+  });
 
-  if (sizeCache.size >= MAX_CACHE) {
-    const firstKey = sizeCache.keys().next().value;
-    if (firstKey) sizeCache.delete(firstKey);
+  if (cache.size >= MAX_CACHE) {
+    const firstKey = cache.keys().next().value;
+    if (firstKey) cache.delete(firstKey);
   }
-  sizeCache.set(cacheKey, computed);
+  cache.set(cacheKey, computed);
+
 
   return computed;
 }

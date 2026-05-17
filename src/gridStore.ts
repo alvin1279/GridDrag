@@ -2,11 +2,15 @@ import { create } from "zustand";
 import type { GridCell } from "./gridUtils";
 
 interface GridStore {
-  cells: GridCell[];
-  setCells: (cells: GridCell[]) => void;
+    cells: GridCell[];
+    sizeCache: Map<string, GridCell[]>;
+    setCells: (cells: GridCell[]) => void;
+    clearCache: () => void;
 }
 
 export const useGridStore = create<GridStore>((set) => ({
-  cells: [],
-  setCells: (cells) => set({ cells }),
+    cells: [],
+    sizeCache: new Map(),
+    setCells: (cells) => set({ cells }),
+    clearCache: () => set({ sizeCache: new Map() }),
 }));

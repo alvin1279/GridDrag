@@ -11,15 +11,16 @@ function App() {
   // getBoundingClientRect() returns viewport-relative coords.
   // Subtract the container's offset so block positions are
   // relative to .main-page instead.
-  const cells = useMemo(() => {
-    if (!mainRef.current || rawCells.length === 0) return [];
-    const { left, top } = mainRef.current.getBoundingClientRect();
-    return rawCells.map((cell) => ({
-      ...cell,
-      x: cell.x - left,
-      y: cell.y - top,
-    }));
-  }, [rawCells]);
+  const cells = rawCells;
+  // const cells = useMemo(() => {
+  //   if (!mainRef.current || rawCells.length === 0) return [];
+  //   const { left, top } = mainRef.current.getBoundingClientRect();
+  //   return rawCells.map((cell) => ({
+  //     ...cell,
+  //     x: cell.x - left,
+  //     y: cell.y - top,
+  //   }));
+  // }, [rawCells]);
 
   return (
     <div className="main-page" ref={mainRef}>
