@@ -1,0 +1,15 @@
+:root {
+  --block-position-x: 0px;
+  --block-position-y: 0px;
+  --block-height: 100px;
+  --block-width: 100px;
+}
+
+.draggable-block {
+  position: absolute;
+  top: var(--block-position-y);
+  left: var(--block-position-x);
+  height: var(--block-height);
+  width: var(--block-width);
+  background-color: red;
+}

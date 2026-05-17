@@ -1,0 +1,53 @@
+:root {
+  --grid-size: 400px; /* fallback; overwritten by setGridSize() */
+}
+
+/* ── Outer centering wrapper ── */
+.grid-container-main {
+  display: grid;
+  width: 100%;
+  height: 100vh;
+  justify-content: center;
+}
+
+/* ── The grid itself ── */
+.grid-container {
+  display: grid;
+  width: var(--grid-size);
+  height: var(--grid-size);
+
+  grid-template-columns: repeat(var(--cols, 5), 1fr);
+  grid-template-rows: repeat(var(--rows, 5), 1fr);
+
+  /* No gap — cells must tile perfectly */
+  gap: 0;
+
+  background-color: burlywood;
+}
+
+/* ── Each cell ── */
+.block {
+  width: 100%;
+  height: 100%;
+
+  /*
+   * box-sizing: border-box keeps borders inside the element dimensions,
+   * so the grid stays pixel-perfect even with visible borders.
+   */
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.34);
+}
+
+/*
+ * Collapse the double-border between adjacent cells.
+ * NOTE: these selectors must match the COLS/ROWS constants in MainGrid.tsx.
+ * If the grid dimensions change, update the nth-child values here too.
+ */
+.block:not(:nth-child(5n)) {
+  /* not the last column */
+  border-right: none;
+}
+.block:not(:nth-last-child(-n + 5)) {
+  /* not the last row */
+  border-bottom: none;
+}
